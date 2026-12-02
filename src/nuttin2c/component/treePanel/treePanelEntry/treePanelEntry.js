@@ -272,6 +272,7 @@ export class TreePanelEntry {
 		if (elementButtonsContainer.containerElement.firstChild) {
 			await this.toggleButtons(true);
 		}
+		this.toggleSpinner(false);
     }
 
 	/**

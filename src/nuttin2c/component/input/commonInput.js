@@ -126,7 +126,7 @@ export class CommonInput {
         const input = this.component.get("input");
         input.value = value;
         if (this.dataBinding) {
-            this.dataBinding.push();
+            this.dataBinding.pull();
         }
     }
 
