@@ -3,7 +3,6 @@ import { CanvasStyles,
     Component,
     EventManager,
     InputElementDataBinding,
-    OptionElement,
     SelectElement, 
     Stylesheet,
     StylesheetBuilder,
@@ -240,7 +239,6 @@ export class LocalDateSelectorInput {
     postConfig() {
         this.component = this.componentFactory.create(LocalDateSelectorInput);
         CanvasStyles.enableStyle(LocalDateSelectorInput.name);
-
         
         const label = this.component.get("label");
 
@@ -268,6 +266,14 @@ export class LocalDateSelectorInput {
         this.monthSource.refresh();
         this.daySource.refresh();
 
+        const currentYear = this.merge(new Date().getFullYear(), "0000");
+        const currentMonth = this.merge(new Date().getMonth() + 1, "00"); // Months are zero-based
+        const currentDay = this.merge(new Date().getDate(), "00");
+
+        yearSelect.value = currentYear;
+        monthSelect.value = currentMonth;
+        daySelect.value = currentDay;
+
         /** @type {TextInputElement} */
         const hiddenInput = this.component.get("hiddenInput");
         hiddenInput.name = this.name;
@@ -277,6 +283,16 @@ export class LocalDateSelectorInput {
             this.localDateBinding = InputElementDataBinding.link(this.model, this.validator).to(this.component.get("hiddenInput"));
         }
         this.updateLocalDate();
+    }
+
+    /**
+     * 
+     * @param {string} value 
+     * @param {string} template 
+     * @returns 
+     */
+    merge(value, template) {
+        return template.substring(0, template.length - value.toString().length) + value.toString();
     }
 
     /**
