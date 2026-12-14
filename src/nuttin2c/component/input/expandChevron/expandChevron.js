@@ -122,37 +122,39 @@ export class ExpandChevron {
      * 
      * @param {ContainerEvent} event 
      */
-    clicked(event) {
+    async clicked(event) {
         event.stopPropagation();
         const oldValue = this.expanded;
-        this.expanded = event.target.checked;
-
-        if (oldValue !== this.expanded) {
-            this.events.trigger(ExpandChevron.EVENT_CHANGED, [event, this.expanded]);
+        const newValue = !this.expanded;
+        if (!newValue == this.component.get("checkbox").containerElement.checked) {
+            this.component.get("checkbox").containerElement.checked = newValue;
         }
-
-        if (this.expanded) {
-            this.events.trigger(ExpandChevron.EVENT_ENABLED, [event]);
-        } else {
-            this.events.trigger(ExpandChevron.EVENT_DISABLED, [event]);
-        }
-        
+        this.expanded = newValue;
+        await this.signalChange(event, oldValue, newValue);
     }
 
     /**
      * Set the toggle state programmatically
      * @param {boolean} expanded 
+     * @returns {Promise<void>}
      */
-    toggle(expanded = null) {
-        if (expanded === null) {
-            expanded = !this.expanded;
+    async toggle(expanded = null) {
+        const oldValue = this.expanded;
+        const newValue = expanded != null ? expanded : !oldValue;
+        this.expanded = newValue;
+        this.component.get("checkbox").containerElement.checked = newValue;
+        await this.signalChange(null, oldValue, newValue);
+    }
+
+    async signalChange(event = null, oldValue = null, newValue = null) {
+        if (oldValue !== newValue) {
+            await this.events.trigger(ExpandChevron.EVENT_CHANGED, [event, newValue]);
         }
-        if (this.expanded === expanded) {
-            return; // No change
-        }
-        this.expanded = expanded;
-        if (this.component) {
-            this.component.get("checkbox").containerElement.click();
+
+        if (newValue) {
+            await this.events.trigger(ExpandChevron.EVENT_ENABLED, [event]);
+        } else {
+            await this.events.trigger(ExpandChevron.EVENT_DISABLED, [event]);
         }
     }
 
