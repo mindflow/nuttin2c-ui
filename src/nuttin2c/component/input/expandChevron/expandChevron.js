@@ -131,7 +131,7 @@ export class ExpandChevron {
     async clickTrapCheck(event) {
         // Containing element may have a click listener that should not be triggered
         // when this checkbox is clicked, instead the change event should be handled
-        if (!this.clickTrap) {
+        if (this.clickTrap) {
             event.stopPropagation();
         }
     }
