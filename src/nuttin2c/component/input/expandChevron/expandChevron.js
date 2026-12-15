@@ -28,7 +28,7 @@ export class ExpandChevron {
      * @param {object} model
      * @param {string} size
      */
-    constructor(model = null, size = "medium") {
+    constructor(model = null, size = "medium", clickTrap = true) {
         
         /** @type {InlineComponentFactory} */
         this.componentFactory = InjectionPoint.instance(InlineComponentFactory);
@@ -47,6 +47,9 @@ export class ExpandChevron {
 
         /** @type {string} */
         this.size = size;
+
+        /** @type {boolean} */
+        this.clickTrap = clickTrap;
 
     }
 
@@ -97,7 +100,7 @@ export class ExpandChevron {
      */
     static buildComponent(conmponentBuilder) {
         return conmponentBuilder
-            .root("label", "class=cntr cntr-columns cntr-centered expand-chevron")
+            .root("label", "id=label", "class=cntr cntr-columns cntr-centered expand-chevron")
             .open()
                 .node("input", "id=checkbox", "type=checkbox")
                 .node("i", "id=icon", "class=expand-chevron-icon fas fa-chevron-right")
@@ -115,20 +118,32 @@ export class ExpandChevron {
 
         StyleSelectorAccessor.from(this.component.get("icon")).enable(`expand-chevron-icon-${this.size}`);
         
-        this.component.get("checkbox").listenTo("change", this.clicked, this);
+        this.component.get("checkbox").listenTo("change", this.changed, this);
+        this.component.get("checkbox").listenTo("click", this.clickTrapCheck, this);
+        this.component.get("icon").listenTo("click", this.clickTrapCheck, this);
+        this.component.get("label").listenTo("click", this.clickTrapCheck, this);
     }
 
     /**
      * 
      * @param {ContainerEvent} event 
      */
-    async clicked(event) {
+    async clickTrapCheck(event) {
+        // Containing element may have a click listener that should not be triggered
+        // when this checkbox is clicked, instead the change event should be handled
+        if (!this.clickTrap) {
+            event.stopPropagation();
+        }
+    }
+
+    /**
+     * 
+     * @param {ContainerEvent} event 
+     */
+    async changed(event) {
         event.stopPropagation();
         const oldValue = this.expanded;
-        const newValue = !this.expanded;
-        if (!newValue == this.component.get("checkbox").containerElement.checked) {
-            this.component.get("checkbox").containerElement.checked = newValue;
-        }
+        const newValue = this.component.get("checkbox").containerElement.checked;
         this.expanded = newValue;
         await this.signalChange(event, oldValue, newValue);
     }
@@ -140,9 +155,9 @@ export class ExpandChevron {
      */
     async toggle(expanded = null) {
         const oldValue = this.expanded;
-        const newValue = expanded != null ? expanded : !oldValue;
-        this.expanded = newValue;
+        const newValue = !oldValue;
         this.component.get("checkbox").containerElement.checked = newValue;
+        this.expanded = newValue;
         await this.signalChange(null, oldValue, newValue);
     }
 
