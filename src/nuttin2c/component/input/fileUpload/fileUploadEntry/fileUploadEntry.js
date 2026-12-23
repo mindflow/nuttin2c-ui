@@ -224,6 +224,13 @@ export class FileUploadEntry {
             }
         }
     }
+
+    reset() {
+        const progressBar = this.component.get("fileProgressBar");
+        progressBar.setStyle("width", "0%");
+        this.file.uploadPercentage = 0;
+        this.file.uploadComplete = false;
+    }
 }
 
 TypeConfigPack.instance().addTypeConfig("nuttin2c-ui", PrototypeConfig.unnamed(FileUploadEntry));

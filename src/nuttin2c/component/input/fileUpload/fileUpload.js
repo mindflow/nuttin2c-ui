@@ -10,7 +10,8 @@ import { CanvasStyles,
     StylesheetBuilder,
     Stylesheet,
     ComponentBuilder,
-    InlineComponentFactory
+    InlineComponentFactory,
+    RequiredValidator
 } from "nuttin2c-core_v1";
 import { InjectionPoint, PrototypeConfig, Provider, TypeConfigPack } from "mindi_v1";
 import { FileUploadEntry } from "./fileUploadEntry/fileUploadEntry.js";
@@ -34,7 +35,7 @@ export class FileUpload {
      * @param {boolean} multiple
      * @param {Array<string>} fileTypeArray
      */
-    constructor(name, multiple = false, fileTypeArray = []) {
+    constructor(name, multiple = false, fileTypeArray = [], required = false) {
         
         /** @type {InlineComponentFactory} */
         this.componentFactory = InjectionPoint.instance(InlineComponentFactory);
@@ -60,6 +61,9 @@ export class FileUpload {
 
         /** @type {Provider<FileUploadEntry>} */
         this.fileUploadEntryProvider = InjectionPoint.provider(FileUploadEntry);
+
+        /** @type {RequiredValidator} */
+        this.validator = new RequiredValidator(false, required);
 
     }
 
@@ -374,6 +378,11 @@ export class FileUpload {
             fileEntry.events.listenTo(FileUploadEntry.EVENT_REMOVE_CLICKED, this.removeFileEntry, this);
             this.fileArrayState.react(fileEntry, fileEntry.updateProgress, null, file.name);
             fileList.addChild(fileEntry.component);
+        }
+        if (this.fileArrayState.domainMap.size > 0) {
+            this.validator.valid();
+        } else {
+            this.validator.invalid();
         }
     }
 
