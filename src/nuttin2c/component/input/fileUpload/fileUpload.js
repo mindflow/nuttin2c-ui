@@ -11,13 +11,16 @@ import { CanvasStyles,
     Stylesheet,
     ComponentBuilder,
     InlineComponentFactory,
-    RequiredValidator
+    RequiredValidator,
+    PrimitiveValidator,
+    AndValidatorSet
 } from "nuttin2c-core_v1";
 import { InjectionPoint, PrototypeConfig, Provider, TypeConfigPack } from "mindi_v1";
 import { FileUploadEntry } from "./fileUploadEntry/fileUploadEntry.js";
 import { CommonEvents } from "../../common/commonEvents.js";
 
 const LOG = new Logger("FileUpload");
+const DEFAULT_MAX_FILE_SIZE = 1024 * 1024; // 1 MB
 
 export class FileUpload {
 
@@ -35,7 +38,7 @@ export class FileUpload {
      * @param {boolean} multiple
      * @param {Array<string>} fileTypeArray
      */
-    constructor(name, multiple = false, fileTypeArray = [], required = false) {
+    constructor(name, multiple = false, fileTypeArray = [], required = false, maxFileSize = DEFAULT_MAX_FILE_SIZE) {
         
         /** @type {InlineComponentFactory} */
         this.componentFactory = InjectionPoint.instance(InlineComponentFactory);
@@ -63,7 +66,21 @@ export class FileUpload {
         this.fileUploadEntryProvider = InjectionPoint.provider(FileUploadEntry);
 
         /** @type {RequiredValidator} */
-        this.validator = new RequiredValidator(false, required);
+        this.requiredValidator = new RequiredValidator(false, required);
+
+        /** @type {PrimitiveValidator} */
+        this.sizeValidator = new PrimitiveValidator(true, true, true);
+
+        /** @type {AndValidatorSet} */
+        this.validator = new AndValidatorSet()
+            .withValidator(this.requiredValidator)
+            .withValidator(this.sizeValidator);
+
+        /** @type {number} */
+        this.totalFileSize = 0;
+
+        /** @type {number} */
+        this.maxFileSize = maxFileSize;
 
     }
 
@@ -126,7 +143,7 @@ export class FileUpload {
            .open()
                 .style("border", "2px dashed #ced4da")
                 .style("border-radius", "0.25rem")
-                .style("padding", "1rem")
+                .style("padding", "1rem 1rem 0.5rem 1rem")
                 .style("cursor", "pointer")
                 .style("transition", "background-color 0.15s ease-in-out, border-color 0.15s ease-in-out")
                 .style("margin-bottom", "15pt")
@@ -176,6 +193,19 @@ export class FileUpload {
                 .style("margin-top", "0.50rem")
                 .style("background-color", "#f8d7da")
                 .style("border-radius", "0.25rem")
+           .close()
+           
+           .selector(".file-upload-total-file-size")
+           .open()
+                .style("font-size", "0.875rem")
+                .style("color", "#6c757d")
+                .style("text-align", "right")
+                .style("margin-top", "1rem")
+           .close()
+           
+           .selector(".file-upload-invalid")
+           .open()
+                .style("color", "#dc3545")
            .close();
          return stylesheetBuilder.build();
     }
@@ -203,6 +233,7 @@ export class FileUpload {
                     .close()
                     .node("div", "id=unsupported")
                     .node("div", "id=fileList")
+                    .node("div", "id=totalFileSize", "class=file-upload-total-file-size")
                 .close()
             .close();
         return componentBuilder.build();
@@ -228,6 +259,30 @@ export class FileUpload {
         const fileInput = this.component.get("fileInput");
         fileInput.listenTo("change", this.fileInputChanged, this);
 
+        this.validateUploadSize(this.totalFileSize, this.maxFileSize);
+
+    }
+
+    /**
+     * 
+     * @param {Number} selected 
+     * @param {Number} max 
+     */
+    validateUploadSize(bytesSelected, bytesMax) {
+        const totalMb = bytesSelected / (1024 * 1024);
+        const maxMb = bytesMax / (1024 * 1024);
+
+        this.sizeValidator.validate(bytesSelected <= bytesMax);
+        if (!this.sizeValidator.isValid()) {
+            const totalFileSizeText = `Too large: ${totalMb.toFixed(2)} MB. Limit: ${maxMb.toFixed(2)} MB`;
+            this.component.setChild("totalFileSize", totalFileSizeText);
+            StyleSelectorAccessor.from(this.component.get("totalFileSize")).enable("file-upload-invalid");
+            return;
+        }
+
+        const totalFileSizeText = `Total ${totalMb.toFixed(2)} MB. Limit: ${maxMb.toFixed(2)} MB`;
+        this.component.setChild("totalFileSize", totalFileSizeText);
+        StyleSelectorAccessor.from(this.component.get("totalFileSize")).disable("file-upload-invalid");
     }
 
     /**
@@ -257,6 +312,8 @@ export class FileUpload {
         const unsupportedFiles = [];
         const addedFiles = [];
 
+        let newTotalFileSize = 0;
+
         const newFiles = files.filter(file => !this.fileAlreadySeleted(file));
         if (newFiles.length === 0) {
             return;
@@ -280,19 +337,26 @@ export class FileUpload {
             }
             for (const file of supportedFiles) {
                 addedFiles.push(await this.fileArrayState.updateDomain(file, file.name));
+                newTotalFileSize += file.size;
                 if (this.multiple === false) {
                     break;
                 }
             }
         }
 
+        this.totalFileSize = newTotalFileSize;
+
         // Show unsupported files
         this.showUnsupportedFiles(unsupportedFiles);
         await this.updateFileList();
 
+        this.validateUploadSize(this.totalFileSize, this.maxFileSize);
+
         // Trigger file added event for each supported file
-        for (const file of addedFiles) {
-            this.events.trigger(FileUpload.EVENT_FILE_ADDED, [event, file]);
+        if (this.validator.isValid()) {
+            for (const file of addedFiles) {
+                this.events.trigger(FileUpload.EVENT_FILE_ADDED, [event, file]);
+            }
         }
     }
 
@@ -380,9 +444,9 @@ export class FileUpload {
             fileList.addChild(fileEntry.component);
         }
         if (this.fileArrayState.domainMap.size > 0) {
-            this.validator.valid();
+            this.requiredValidator.valid();
         } else {
-            this.validator.invalid();
+            this.requiredValidator.invalid();
         }
     }
 
