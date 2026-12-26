@@ -200,7 +200,7 @@ export class FileUpload {
                 .style("min-width", "0")
             .close()
 
-            .selector(".file-upload-total-file-size")
+            .selector(".file-upload-file-size-line")
             .open()
                 .style("font-size", "0.875rem")
                 .style("color", "#6c757d")
@@ -211,6 +211,7 @@ export class FileUpload {
             .selector(".file-upload-invalid")
             .open()
                 .style("color", "#dc3545")
+                .style("font-weight", "bold")
             .close();
          return stylesheetBuilder.build();
     }
@@ -238,8 +239,12 @@ export class FileUpload {
                     .close()
                     .node("div", "id=unsupported")
                     .node("div", "id=fileList", "class=file-upload-file-list")
-                    .node("div", "id=totalFileSize", "class=file-upload-total-file-size")
-                .close()
+                    .node("div", "class=file-upload-file-size-line cntr cntr-columns cntr cntr-maintain-size")
+                    .open()
+                        .node("div", "id=totalFileSize", "class=file-upload-total-file-size")
+                        .node("div", "class=cntr-override-grow-only")
+                        .node("div", "id=maxFileSize", "class=file-upload-max-file-size")
+                    .close()
             .close();
         return componentBuilder.build();
     }
@@ -279,14 +284,18 @@ export class FileUpload {
 
         this.sizeValidator.validate(bytesSelected <= bytesMax);
         if (!this.sizeValidator.isValid()) {
-            const totalFileSizeText = `Too large: ${totalMb.toFixed(2)} MB. Limit: ${maxMb.toFixed(2)} MB`;
+            const totalFileSizeText = `Too large: ${totalMb.toFixed(2)} MB`;
+            const maxFileSizeText = `Limit: ${maxMb.toFixed(2)} MB`;
             this.component.setChild("totalFileSize", totalFileSizeText);
+            this.component.setChild("maxFileSize", maxFileSizeText);
             StyleSelectorAccessor.from(this.component.get("totalFileSize")).enable("file-upload-invalid");
             return;
         }
 
-        const totalFileSizeText = `Total ${totalMb.toFixed(2)} MB. Limit: ${maxMb.toFixed(2)} MB`;
+        const totalFileSizeText = `Size: ${totalMb.toFixed(2)} MB`;
+        const maxFileSizeText = `Limit: ${maxMb.toFixed(2)} MB`;
         this.component.setChild("totalFileSize", totalFileSizeText);
+        this.component.setChild("maxFileSize", maxFileSizeText);
         StyleSelectorAccessor.from(this.component.get("totalFileSize")).disable("file-upload-invalid");
     }
 
