@@ -351,11 +351,14 @@ export class FileUpload {
             }
             for (const file of supportedFiles) {
                 addedFiles.push(await this.fileArrayState.updateDomain(file, file.name));
-                newTotalFileSize += file.size;
                 if (this.multiple === false) {
                     break;
                 }
             }
+        }
+
+        for (const file of supportedFiles) {
+            newTotalFileSize += file.size;
         }
 
         this.totalFileSize = newTotalFileSize;
@@ -492,6 +495,15 @@ export class FileUpload {
         // Prevent the click event from bubbling up to the upload box
         event.stopPropagation();
         this.checkFileUploadComplete();
+
+        let newTotalFileSize = 0;
+        const supportedFiles = Array.from(this.fileArrayState.domainMap.values());
+        for (const file of supportedFiles) {
+            newTotalFileSize += file.size;
+        }
+        this.totalFileSize = newTotalFileSize;
+        
+        this.validateUploadSize(this.totalFileSize, this.maxFileSize);
     }
 
     clicked(event) {
