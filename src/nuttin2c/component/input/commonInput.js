@@ -32,7 +32,8 @@ export class CommonInput {
         validator = null, 
         label = null,
         errorMessage = "Invalid value",
-        errorMessageListItems = []) {
+        errorMessageListItems = [],
+        placeholder = null) {
 
 
         /** @type {InlineComponentFactory} */
@@ -67,6 +68,9 @@ export class CommonInput {
 
         /** @type {BubbleMessage} */
         this.bubbleMessage = InjectionPoint.instance(BubbleMessage, [errorMessage, errorMessageListItems]);
+
+        /** @type {string} */
+        this.placeholder = placeholder;
     }
 
     postConfig() {
@@ -77,6 +81,9 @@ export class CommonInput {
         this.bubbleMessage.hide();
 
         this.component.get("input").setAttributeValue("name", this.name);
+        if (this.placeholder) {
+            this.component.get("input").setAttributeValue("placeholder", this.placeholder);
+        }
         if (this.component.get("bubbleMessage")) {
             this.component.set("bubbleMessage", this.bubbleMessage.component);
         }

@@ -16,14 +16,16 @@ export class TextInput extends CommonInput {
      * @param {string} label
      * @param {boolean} mandatory
      */
-    constructor(name, model = null, label = TextInput.DEFAULT_LABEL, mandatory = false) {
+    constructor(name, model = null, label = TextInput.DEFAULT_LABEL, mandatory = false, placeholder = null) {
 
         super(TextInput,
             name,
             model,
             new RequiredValidator(false, mandatory),
             label,
-            "Invalid value");
+            "Invalid value",
+            [],
+            placeholder);
 
     }
 
