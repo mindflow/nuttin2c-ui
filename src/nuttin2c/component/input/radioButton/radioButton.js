@@ -138,7 +138,7 @@ export class RadioButton {
 
     postConfig() {
         this.component = this.componentFactory.create(RadioButton);
-        CanvasStyles.enableStyle(RadioButton.name);
+        CanvasStyles.enableStyle(RadioButton);
         this.component.get("radio").setAttributeValue("name",this.name);
 
         if (this.model) {

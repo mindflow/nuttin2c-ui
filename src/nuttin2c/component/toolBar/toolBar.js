@@ -34,7 +34,7 @@ export class ToolBar {
 
 	async postConfig() {
 		this.component = this.componentFactory.create(ToolBar);
-		CanvasStyles.enableStyle(ToolBar.name);
+		CanvasStyles.enableStyle(ToolBar);
 	}
 
     /**

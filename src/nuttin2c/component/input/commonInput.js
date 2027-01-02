@@ -76,7 +76,7 @@ export class CommonInput {
     postConfig() {
         this.component = this.componentFactory.create(this.componentClass);
 
-        CanvasStyles.enableStyle(this.componentClass.name, this.component.componentIndex);
+        CanvasStyles.enableStyle(this.componentClass, this.component.componentIndex);
 
         this.bubbleMessage.hide();
 

@@ -124,7 +124,7 @@ export class ReadOnlyTextAreaInput {
     postConfig() {
         this.component = this.componentFactory.create(ReadOnlyTextAreaInput);
 
-        CanvasStyles.enableStyle(ReadOnlyTextAreaInput.name);
+        CanvasStyles.enableStyle(ReadOnlyTextAreaInput);
 
         this.component.get("textArea").setAttributeValue("name", this.name);
         const label = this.component.get("label");

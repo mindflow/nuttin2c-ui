@@ -67,7 +67,7 @@ export class Background {
             StyleAccessor.from(this.component.get("background"))
                 .set("background-image", "url(\"" + this.backgroundImagePath + "\")");
 		}
-		CanvasStyles.enableStyle(Background.name);
+		CanvasStyles.enableStyle(Background);
 	}
 
 }

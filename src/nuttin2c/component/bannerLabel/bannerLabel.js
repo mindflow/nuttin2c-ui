@@ -81,7 +81,7 @@ export class BannerLabel {
 
     async postConfig() {
         this.component = this.componentFactory.create(BannerLabel);
-        CanvasStyles.enableStyle(BannerLabel.name);
+        CanvasStyles.enableStyle(BannerLabel);
         this.success.hide();
         this.warning.hide();
         this.error.hide();

@@ -123,7 +123,7 @@ export class RadioToggleIcon {
 
     postConfig() {
         this.component = this.componentFactory.create(RadioToggleIcon);
-        CanvasStyles.enableStyle(RadioToggleIcon.name);
+        CanvasStyles.enableStyle(RadioToggleIcon);
 
         const radio = this.getRadio();
         radio.setAttributeValue("name", this.name);

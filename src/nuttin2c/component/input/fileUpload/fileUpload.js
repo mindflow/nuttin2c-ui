@@ -251,7 +251,7 @@ export class FileUpload {
 
     postConfig() {
         this.component = this.componentFactory.create(FileUpload);
-        CanvasStyles.enableStyle(FileUpload.name);
+        CanvasStyles.enableStyle(FileUpload);
 
         
         /** @type {SimpleElement} */

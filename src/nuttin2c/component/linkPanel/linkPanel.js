@@ -209,7 +209,7 @@ export class LinkPanel {
 
     postConfig() {
         this.component = this.componentFactory.create(LinkPanel);
-        CanvasStyles.enableStyle(LinkPanel.name);
+        CanvasStyles.enableStyle(LinkPanel);
         
         StyleSelectorAccessor.from(this.component.get("link"))
             .enable(this.size)

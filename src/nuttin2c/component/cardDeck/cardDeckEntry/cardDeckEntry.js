@@ -110,7 +110,7 @@ export class CardDeckEntry {
 
     async postConfig() {
         this.component = this.componentFactory.create(CardDeckEntry);
-        CanvasStyles.enableStyle(CardDeckEntry.name);
+        CanvasStyles.enableStyle(CardDeckEntry);
     }
 
     setIndex(index) {

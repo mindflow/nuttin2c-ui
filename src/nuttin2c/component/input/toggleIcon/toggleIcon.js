@@ -136,7 +136,7 @@ export class ToggleIcon {
 
     postConfig() {
         this.component = this.componentFactory.create(ToggleIcon);
-        CanvasStyles.enableStyle(ToggleIcon.name);
+        CanvasStyles.enableStyle(ToggleIcon);
 
         const checkbox = this.getCheckbox();
         checkbox.setAttributeValue("name", this.name);

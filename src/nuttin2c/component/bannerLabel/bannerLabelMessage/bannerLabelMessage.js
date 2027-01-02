@@ -180,7 +180,7 @@ export class BannerLabelMessage {
 
         /** @type {Component} */
         this.component = this.componentFactory.create(BannerLabelMessage);
-        CanvasStyles.enableStyle(BannerLabelMessage.name);
+        CanvasStyles.enableStyle(BannerLabelMessage);
         StyleSelectorAccessor.from(this.messageContentElement)
             .enable("banner-label-message")
             .enable("banner-label-message-" + this.bannerType);

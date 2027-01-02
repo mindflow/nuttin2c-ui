@@ -103,7 +103,7 @@ export class PasswordMatcherInput {
     async postConfig() {
         this.component = this.componentFactory.create(PasswordMatcherInput);
 
-        CanvasStyles.enableStyle(PasswordMatcherInput.name);
+        CanvasStyles.enableStyle(PasswordMatcherInput);
 
         this.component.setChild("passwordMatcherInputValue",this.passwordMatcherInputValue.component);
         this.component.setChild("passwordMatcherInputControl",this.passwordMatcherInputControl.component);

@@ -136,7 +136,7 @@ export class TextAreaInput {
     postConfig() {
         this.component = this.componentFactory.create(TextAreaInput);
 
-        CanvasStyles.enableStyle(TextAreaInput.name);
+        CanvasStyles.enableStyle(TextAreaInput);
 
         this.bubbleMessage.hide();
 

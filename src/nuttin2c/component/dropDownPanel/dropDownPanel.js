@@ -300,7 +300,7 @@ export class DropDownPanel {
 
     postConfig() {
         this.component = this.componentFactory.create(DropDownPanel);
-        CanvasStyles.enableStyle(DropDownPanel.name);
+        CanvasStyles.enableStyle(DropDownPanel);
         this.component.get("button").setChild(HTML.i("", this.iconClass));
 
         StyleSelectorAccessor.from(this.component.get("button"))

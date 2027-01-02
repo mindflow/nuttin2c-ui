@@ -71,7 +71,7 @@ export class CardDeck {
 
     async postConfig() {
         this.component = this.componentFactory.create(CardDeck);
-        CanvasStyles.enableStyle(CardDeck.name);
+        CanvasStyles.enableStyle(CardDeck);
 
         if (this.componentMap) {
             this.prepareEntries();

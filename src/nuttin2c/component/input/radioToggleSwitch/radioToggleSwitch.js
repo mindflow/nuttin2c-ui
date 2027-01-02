@@ -148,7 +148,7 @@ export class RadioToggleSwitch {
 
     postConfig() {
         this.component = this.componentFactory.create(RadioToggleSwitch);
-        CanvasStyles.enableStyle(RadioToggleSwitch.name);
+        CanvasStyles.enableStyle(RadioToggleSwitch);
 
         if (this.model) {
             InputElementDataBinding.link(this.model).to(this.component.get("checkbox"));

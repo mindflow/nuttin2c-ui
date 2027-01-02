@@ -40,7 +40,7 @@ export class BubbleMessage {
 
     postConfig() {
         this.component = this.componentFactory.create(BubbleMessage);
-        CanvasStyles.enableStyle(BubbleMessage.name);
+        CanvasStyles.enableStyle(BubbleMessage);
 
         this.component.get("bubbleMessage").addChild(this.message);
 

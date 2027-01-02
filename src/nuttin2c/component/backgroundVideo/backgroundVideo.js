@@ -96,7 +96,7 @@ export class BackgroundVideo {
 
 	postConfig() {
 		this.component = this.componentFactory.create(BackgroundVideo);
-		CanvasStyles.enableStyle(BackgroundVideo.name);
+		CanvasStyles.enableStyle(BackgroundVideo);
 
         this.component.get("video").setAttributeValue("src", this.videoSrc);
 		if (this.overlayColor) {

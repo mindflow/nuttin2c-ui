@@ -293,7 +293,7 @@ export class PopUpPanel {
 
     postConfig() {
         this.component = this.componentFactory.create(PopUpPanel);
-        CanvasStyles.enableStyle(PopUpPanel.name);
+        CanvasStyles.enableStyle(PopUpPanel);
         this.component.get("button").setChild(HTML.i("", this.iconClass));
 
         StyleSelectorAccessor.from(this.component.get("button"))

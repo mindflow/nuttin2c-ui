@@ -191,7 +191,7 @@ export class Panel {
 
     postConfig() {
         this.component = this.componentFactory.create(Panel);
-        CanvasStyles.enableStyle(Panel.name);
+        CanvasStyles.enableStyle(Panel);
 
         StyleSelectorAccessor.from(this.component.get("panel"))
             .enable(this.type)

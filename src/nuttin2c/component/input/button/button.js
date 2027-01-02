@@ -226,7 +226,7 @@ export class Button {
 
     postConfig() {
         this.component = this.componentFactory.create(Button);
-        CanvasStyles.enableStyle(Button.name);
+        CanvasStyles.enableStyle(Button);
         if (this.iconClass) {
             this.component.get("button").addChild(HTML.i("", this.iconClass));
         }

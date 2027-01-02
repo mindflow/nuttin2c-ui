@@ -131,7 +131,7 @@ export class CheckBox {
 
     postConfig() {
         this.component = this.componentFactory.create(CheckBox);
-        CanvasStyles.enableStyle(CheckBox.name);
+        CanvasStyles.enableStyle(CheckBox);
         this.component.get("checkBox").setAttributeValue("name",this.name);
 
         if(this.model) {

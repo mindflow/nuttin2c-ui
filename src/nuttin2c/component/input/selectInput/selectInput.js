@@ -193,7 +193,7 @@ export class SelectInput {
 
     postConfig() {
         this.component = this.componentFactory.create(SelectInput);
-        CanvasStyles.enableStyle(SelectInput.name);
+        CanvasStyles.enableStyle(SelectInput);
 
         
         const label = this.component.get("label");

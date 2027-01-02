@@ -238,7 +238,7 @@ export class LocalDateSelectorInput {
 
     postConfig() {
         this.component = this.componentFactory.create(LocalDateSelectorInput);
-        CanvasStyles.enableStyle(LocalDateSelectorInput.name);
+        CanvasStyles.enableStyle(LocalDateSelectorInput);
         
         const label = this.component.get("label");
 

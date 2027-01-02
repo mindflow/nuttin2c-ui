@@ -417,7 +417,7 @@ export class DialogBox {
         );
         const disableStylePromise = TimePromise.asPromise(201, () => {
                 this.getDialogBox().remove();
-                CanvasStyles.disableStyle(DialogBox.name, this.component.componentIndex);
+                CanvasStyles.disableStyle(DialogBox, this.component.componentIndex);
             }
         );
         this.options = this.defaultOptions;
@@ -447,7 +447,7 @@ export class DialogBox {
             return new Promise((resolve, reject) => {resolve();});
         }
         this.hidden = false;
-        CanvasStyles.enableStyle(DialogBox.name, this.component.componentIndex);
+        CanvasStyles.enableStyle(DialogBox, this.component.componentIndex);
         this.backShade.show();
         this.getDialogBoxOverlay().setAttributeValue("class", "dialogbox-overlay dialogbox-overlay-fade dialogbox-overlay-display-block");
         CanvasRoot.mouseDownElement = this.component.get("dialogBoxContent").containerElement;

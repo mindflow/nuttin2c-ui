@@ -193,7 +193,7 @@ export class BannerMessage {
 
     postConfig() {
         this.component = this.componentFactory.create(BannerMessage);
-        CanvasStyles.enableStyle(BannerMessage.name);
+        CanvasStyles.enableStyle(BannerMessage);
         this.component.get("bannerMessageHeader").setChild("Alert");
         this.component.get("bannerMessageMessage").setChild(this.message);
         this.applyClasses("banner-message fade");
@@ -255,7 +255,7 @@ export class BannerMessage {
         this.applyClasses("banner-message hide");
         await TimePromise.asPromise(500, () => { 
             this.component.get("bannerMessage").setStyle("display","none");
-            CanvasStyles.disableStyle(BannerMessage.name, this.component.componentIndex);
+            CanvasStyles.disableStyle(BannerMessage, this.component.componentIndex);
         });
         if(this.onHideListener) {
             this.onHideListener.call();
@@ -269,7 +269,7 @@ export class BannerMessage {
         if (newMessage) {
             this.applyMessage(newMessage);
         }
-        CanvasStyles.enableStyle(BannerMessage.name, this.component.componentIndex);
+        CanvasStyles.enableStyle(BannerMessage, this.component.componentIndex);
         this.component.get("bannerMessage").setStyle("display","block");
         await TimePromise.asPromise(100,() => { 
             this.applyClasses("banner-message show");

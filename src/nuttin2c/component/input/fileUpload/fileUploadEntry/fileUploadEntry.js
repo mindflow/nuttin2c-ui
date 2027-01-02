@@ -194,7 +194,7 @@ export class FileUploadEntry {
 
     async postConfig() {
         this.component = this.componentFactory.create(FileUploadEntry);
-        CanvasStyles.enableStyle(FileUploadEntry.name);
+        CanvasStyles.enableStyle(FileUploadEntry);
         
         const fileNameElement = this.component.get("fileName");
         fileNameElement.setChild(this.fileName);

@@ -110,7 +110,7 @@ export class ExpandChevron {
 
     postConfig() {
         this.component = this.componentFactory.create(ExpandChevron);
-        CanvasStyles.enableStyle(ExpandChevron.name);
+        CanvasStyles.enableStyle(ExpandChevron);
 
         if (this.model) {
             InputElementDataBinding.link(this.model).to(this.component.get("checkbox"));

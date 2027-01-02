@@ -98,7 +98,7 @@ export class BackShade {
         );
         const disableStylePromise = TimePromise.asPromise(milliSeconds + 1,
             () => {
-                CanvasStyles.disableStyle(BackShade.name, this.component.componentIndex);
+                CanvasStyles.disableStyle(BackShade, this.component.componentIndex);
             }
         );
         return Promise.all([hidePromise, disableStylePromise]);
@@ -109,7 +109,7 @@ export class BackShade {
             return new Promise((resolve, reject) => {resolve();});
         }
         this.hidden = false;
-        CanvasStyles.enableStyle(BackShade.name, this.component.componentIndex);
+        CanvasStyles.enableStyle(BackShade, this.component.componentIndex);
         this.component.get("backShade").setStyle("display", "block");
         return TimePromise.asPromise(100,
             () => { 
